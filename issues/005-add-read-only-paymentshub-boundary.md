@@ -2,7 +2,7 @@
 
 Type: AFK  
 UI: No  
-Status: Todo
+Status: Done
 
 ## Parent
 
@@ -16,14 +16,14 @@ The baseline must not include unused write-capable PaymentsHub methods.
 
 ## Acceptance criteria
 
-- [ ] PaymentsHub is implemented as an in-process module, not a separate HTTP service.
-- [ ] PaymentsHub exposes only read/model behavior needed by the baseline.
-- [ ] Payment-session status is modeled as `open`, `complete`, `expired`, or `cancelled`.
-- [ ] Payment status is modeled as `unpaid`, `paid`, or `failed`.
-- [ ] Payment-session state is treated as provider-owned projected state.
-- [ ] The app reads local SQLite projected payment sessions for UI; no network service is required.
-- [ ] Automated tests cover the read/model behavior and boundary assumptions.
-- [ ] No unused write-capable integration methods are present.
+- [x] PaymentsHub is implemented as an in-process module, not a separate HTTP service.
+- [x] PaymentsHub exposes only read/model behavior needed by the baseline.
+- [x] Payment-session status is modeled as `open`, `complete`, `expired`, or `cancelled`.
+- [x] Payment status is modeled as `unpaid`, `paid`, or `failed`.
+- [x] Payment-session state is treated as provider-owned projected state.
+- [x] The app reads local SQLite projected payment sessions for UI; no network service is required.
+- [x] Automated tests cover the read/model behavior and boundary assumptions.
+- [x] No unused write-capable integration methods are present.
 
 ## Blocked by
 

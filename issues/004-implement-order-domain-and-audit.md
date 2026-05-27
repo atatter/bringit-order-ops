@@ -2,7 +2,7 @@
 
 Type: AFK  
 UI: No  
-Status: Todo
+Status: Done
 
 ## Parent
 
@@ -16,15 +16,15 @@ Server Actions and UI are handled in later UI issues; this issue should provide 
 
 ## Acceptance criteria
 
-- [ ] Order statuses are `open`, `on_hold`, `paid`, `cancelled`, and `disputed`.
-- [ ] Create/edit input is validated with shared Zod schemas.
-- [ ] Currency is limited to `EUR`, `USD`, and `GBP`, defaulting to `EUR`.
-- [ ] Amount input can be converted to integer cents without floating-point storage.
-- [ ] Edit can move freely between `open`, `on_hold`, `cancelled`, and `disputed`; normal edit does not set `paid`.
-- [ ] Delete is allowed for non-paid orders and blocked for paid orders.
-- [ ] Deleting a non-paid order may cascade related payment sessions and audit events.
-- [ ] Create, update, and delete operations create audit events with actor `demo.support@orderops.local`.
-- [ ] Domain/application tests cover create, edit, delete, paid-delete blocking, and audit creation.
+- [x] Order statuses are `open`, `on_hold`, `paid`, `cancelled`, and `disputed`.
+- [x] Create/edit input is validated with shared Zod schemas.
+- [x] Currency is limited to `EUR`, `USD`, and `GBP`, defaulting to `EUR`.
+- [x] Amount input can be converted to integer cents without floating-point storage.
+- [x] Edit can move freely between `open`, `on_hold`, `cancelled`, and `disputed`; normal edit does not set `paid`.
+- [x] Delete is allowed for non-paid orders and blocked for paid orders.
+- [x] Deleting a non-paid order may cascade related payment sessions and audit events.
+- [x] Create, update, and delete operations create audit events with actor `demo.support@orderops.local`.
+- [x] Domain/application tests cover create, edit, delete, paid-delete blocking, and audit creation.
 
 ## Blocked by
 
