@@ -2,7 +2,7 @@
 
 Type: AFK  
 UI: Yes  
-Status: Todo
+Status: Done
 
 ## Parent
 
@@ -14,13 +14,13 @@ Build the order detail page shell and read model for the baseline order data. Th
 
 ## Acceptance criteria
 
-- [ ] Order detail page loads by order ID or reference according to the chosen route convention.
-- [ ] Missing order detail routes show a not-found state with `Back to orders`.
-- [ ] Detail page includes a simple `Back to orders` link to `/orders`; prior search/filter params do not need to be preserved.
-- [ ] Order summary shows reference/title, customer name, customer email, total amount, currency, status, updated time, and internal note where present.
-- [ ] Detail page exposes edit/delete entry points wired to the CRUD dialogs.
-- [ ] Route/page files stay thin and call feature/application services for data.
-- [ ] Route-level error handling exists where practical.
+- [x] Order detail page loads by order ID or reference according to the chosen route convention.
+- [x] Missing order detail routes show a not-found state with `Back to orders`.
+- [x] Detail page includes a simple `Back to orders` link to `/orders`; prior search/filter params do not need to be preserved.
+- [x] Order summary shows reference/title, customer name, customer email, total amount, currency, status, updated time, and internal note where present.
+- [x] Detail page exposes edit/delete entry points wired to the CRUD dialogs.
+- [x] Route/page files stay thin and call feature/application services for data.
+- [x] Route-level error handling exists where practical.
 
 ## Blocked by
 

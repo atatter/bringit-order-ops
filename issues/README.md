@@ -16,9 +16,9 @@ These local issues break the OrderOps Admin baseline into independently grabbabl
 | [006](006-ui-admin-shell-theme.md) | Build shadcn admin shell and theme support | AFK | Yes | Done | 001 |
 | [007](007-ui-orders-list.md) | Build orders list UI with server search/filter | AFK | Yes | Done | 004, 006 |
 | [008](008-ui-order-crud-dialogs.md) | Build order create/edit/delete dialogs | AFK | Yes | Done | 004, 006, 007 |
-| [009](009-ui-order-detail-read-model.md) | Build order detail read model UI | AFK | Yes | Todo | 004, 005, 006 |
-| [010](010-ui-payment-sessions-table.md) | Build read-only payment sessions table | AFK | Yes | Todo | 005, 009 |
-| [011](011-ui-audit-timeline.md) | Build order audit timeline UI | AFK | Yes | Todo | 004, 009 |
+| [009](009-ui-order-detail-read-model.md) | Build order detail read model UI | AFK | Yes | Done | 004, 005, 006 |
+| [010](010-ui-payment-sessions-table.md) | Build read-only payment sessions table | AFK | Yes | Done | 005, 009 |
+| [011](011-ui-audit-timeline.md) | Build order audit timeline UI | AFK | Yes | Done | 004, 009 |
 | [012](012-agent-docs-validation.md) | Add agent docs, project docs, and validation evidence | AFK | No | Todo | 001-011 |
 
 ## State Legend

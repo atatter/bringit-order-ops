@@ -2,7 +2,7 @@
 
 Type: AFK  
 UI: Yes  
-Status: Todo
+Status: Done
 
 ## Parent
 
@@ -14,12 +14,12 @@ Add the compact vertical audit timeline to the order detail page. It should show
 
 ## Acceptance criteria
 
-- [ ] Order detail shows audit as a compact vertical timeline.
-- [ ] Each timeline item includes timestamp, event type badge, actor, and summary.
-- [ ] Seeded payment-related events and CRUD-generated events display together chronologically.
-- [ ] Orders with no audit events show "No audit events yet."
-- [ ] No global audit page is added.
-- [ ] Timeline presentation is accessible and readable in light and dark mode.
+- [x] Order detail shows audit as a compact vertical timeline.
+- [x] Each timeline item includes timestamp, event type badge, actor, and summary.
+- [x] Seeded payment-related events and CRUD-generated events display together chronologically.
+- [x] Orders with no audit events show "No audit events yet."
+- [x] No global audit page is added.
+- [x] Timeline presentation is accessible and readable in light and dark mode.
 
 ## Blocked by
 
