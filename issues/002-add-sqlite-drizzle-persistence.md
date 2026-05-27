@@ -2,7 +2,7 @@
 
 Type: AFK  
 UI: No  
-Status: Todo
+Status: Done
 
 ## Parent
 
@@ -16,13 +16,13 @@ The schema should cover `orders`, `payment_sessions`, and `audit_events` only. P
 
 ## Acceptance criteria
 
-- [ ] Drizzle is configured for SQLite.
-- [ ] Schema exists for `orders`, `payment_sessions`, and `audit_events`.
-- [ ] Timestamp columns use ISO text strings.
-- [ ] Money values are stored as integer cents, not floating-point values.
-- [ ] Migrations can be generated and applied.
-- [ ] Scripts exist for `db:generate`, `db:migrate`, `db:seed`, and `db:reset`, or equivalent names later documented in validation docs.
-- [ ] Tests use an isolated SQLite test database or in-memory database and never mutate the development database.
+- [x] Drizzle is configured for SQLite.
+- [x] Schema exists for `orders`, `payment_sessions`, and `audit_events`.
+- [x] Timestamp columns use ISO text strings.
+- [x] Money values are stored as integer cents, not floating-point values.
+- [x] Migrations can be generated and applied.
+- [x] Scripts exist for `db:generate`, `db:migrate`, `db:seed`, and `db:reset`, or equivalent names later documented in validation docs.
+- [x] Tests use an isolated SQLite test database or in-memory database and never mutate the development database.
 
 ## Blocked by
 
