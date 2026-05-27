@@ -2,7 +2,7 @@
 
 Type: AFK  
 UI: Yes  
-Status: Todo
+Status: Done
 
 ## Parent
 
@@ -14,16 +14,16 @@ Build shadcn-based create, edit, and delete dialogs for baseline order CRUD. Mut
 
 ## Acceptance criteria
 
-- [ ] Create order dialog includes reference/title, customer name, customer email, total amount, currency, status defaulting to `open`, and internal note.
-- [ ] Edit order dialog includes reference/title, customer name, customer email, total amount, currency, editable status, and internal note.
-- [ ] Editable status values are `open`, `on_hold`, `cancelled`, and `disputed`; `paid` is not set manually through the form.
-- [ ] Currency select includes `EUR`, `USD`, and `GBP`, defaulting to `EUR`.
-- [ ] Amount input accepts decimal currency values and stores integer cents through the application service.
-- [ ] Delete uses a shadcn alert dialog confirmation.
-- [ ] Delete is blocked for paid orders and allowed for non-paid orders.
-- [ ] Forms show pending/loading state, field validation errors, and user-visible server errors.
-- [ ] Successful mutations close dialogs, refresh/revalidate data, and use `sonner` lightly for success notifications.
-- [ ] No optimistic UI is required.
+- [x] Create order dialog includes reference/title, customer name, customer email, total amount, currency, status defaulting to `open`, and internal note.
+- [x] Edit order dialog includes reference/title, customer name, customer email, total amount, currency, editable status, and internal note.
+- [x] Editable status values are `open`, `on_hold`, `cancelled`, and `disputed`; `paid` is not set manually through the form.
+- [x] Currency select includes `EUR`, `USD`, and `GBP`, defaulting to `EUR`.
+- [x] Amount input accepts decimal currency values and stores integer cents through the application service.
+- [x] Delete uses a shadcn alert dialog confirmation.
+- [x] Delete is blocked for paid orders and allowed for non-paid orders.
+- [x] Forms show pending/loading state, field validation errors, and user-visible server errors.
+- [x] Successful mutations close dialogs, refresh/revalidate data, and use `sonner` lightly for success notifications.
+- [x] No optimistic UI is required.
 
 ## Blocked by
 

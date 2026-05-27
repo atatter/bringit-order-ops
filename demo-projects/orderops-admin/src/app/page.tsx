@@ -1,16 +1,9 @@
-import { AdminShell } from "@/components/admin/shell";
+import { redirect } from "next/navigation";
 
 /**
- * Baseline home placeholder. Issue 007 turns this into a redirect to
- * `/orders` once the orders list ships; for now it renders the empty
- * admin shell so the layout is verifiable end-to-end.
+ * The baseline app has no separate home/dashboard surface. The order
+ * list is the primary entry point per the PRD.
  */
-export default function HomePage() {
-  return (
-    <AdminShell breadcrumbs={[{ label: "Home" }]}>
-      <div className="text-muted-foreground flex flex-1 items-center justify-center text-sm">
-        Welcome to OrderOps Admin.
-      </div>
-    </AdminShell>
-  );
+export default function Home() {
+  redirect("/orders");
 }
