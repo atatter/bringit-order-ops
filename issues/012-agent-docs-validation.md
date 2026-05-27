@@ -2,7 +2,7 @@
 
 Type: AFK  
 UI: No  
-Status: Todo
+Status: Done
 
 ## Parent
 
@@ -14,16 +14,16 @@ Add the baseline documentation and final validation pass that make the project a
 
 ## Acceptance criteria
 
-- [ ] Root `README.md` explains project purpose, setup, dev/test/build commands, and points to `docs/README.md`.
-- [ ] `AGENTS.md` is the main project-level agent orientation file.
-- [ ] `CLAUDE.md` points back to `AGENTS.md` and does not conflict.
-- [ ] `docs/README.md` routes readers to scoped docs.
-- [ ] Docs exist for architecture, module conventions, frontend conventions, validation, orders, payment sessions, audit, and PaymentsHub.
-- [ ] PaymentsHub docs document only baseline behavior: role, session-state concepts, fake local boundary, and seeded read-only session data.
-- [ ] No `docs/decisions/`, `docs/workflows/`, feature-level READMEs, local project skills, Cursor rules, or durable demo feature brief are added.
-- [ ] Baseline docs, root README, AGENTS.md, and CLAUDE.md do not mention the later demo task.
-- [ ] `docs/validation.md` lists only commands that actually exist and work.
-- [ ] Validation evidence is captured for `bun install`, `bun run lint`, `bun run typecheck`, `bun test`, and `bun run build`.
+- [x] Root `README.md` explains project purpose, setup, dev/test/build commands, and points to `docs/README.md`.
+- [x] `AGENTS.md` is the main project-level agent orientation file.
+- [x] `CLAUDE.md` points back to `AGENTS.md` and does not conflict.
+- [x] `docs/README.md` routes readers to scoped docs.
+- [x] Docs exist for architecture, module conventions, frontend conventions, validation, orders, payment sessions, audit, and PaymentsHub.
+- [x] PaymentsHub docs document only baseline behavior: role, session-state concepts, fake local boundary, and seeded read-only session data.
+- [x] No `docs/decisions/`, `docs/workflows/`, feature-level READMEs, local project skills, Cursor rules, or durable demo feature brief are added.
+- [x] Baseline docs, root README, AGENTS.md, and CLAUDE.md do not mention the later demo task.
+- [x] `docs/validation.md` lists only commands that actually exist and work.
+- [x] Validation evidence is captured for `bun install`, `bun run lint`, `bun run typecheck`, `bun test`, and `bun run build`.
 
 ## Blocked by
 

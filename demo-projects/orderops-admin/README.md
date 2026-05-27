@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# OrderOps Admin
 
-## Getting Started
+OrderOps Admin is a small but realistic internal admin tool for orders
+and payment-link operations. Customer-facing payment work happens in an
+external provider; OrderOps owns orders, local payment-session
+projections, operational workflow, and audit trail.
 
-First, run the development server:
+This project is a generated, non-client, non-sensitive demo used to
+exercise agent-driven workflows on a realistic codebase.
+
+## Stack
+
+- Next.js 16 App Router + TypeScript
+- Bun as package manager and runtime
+- Tailwind CSS v4 + shadcn/ui (with Base UI primitives)
+- SQLite via `bun:sqlite` and Drizzle ORM
+- `next-themes` for light/dark mode
+- `sonner` for transient notifications
+
+## Setup
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+bun install
+bun run db:reset    # creates ./data/orderops.db and inserts seed data
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Common commands
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Command              | Purpose                                                     |
+|----------------------|-------------------------------------------------------------|
+| `bun run dev`        | Run the dev server (Turbopack) at <http://localhost:3000/>  |
+| `bun run build`      | Production build                                            |
+| `bun run start`      | Run the production server                                   |
+| `bun run lint`       | ESLint (flat config, `eslint-config-next/core-web-vitals`)  |
+| `bun run typecheck`  | `tsc --noEmit`                                              |
+| `bun test`           | Bun's built-in test runner                                  |
+| `bun run db:generate`| Generate a Drizzle migration from `src/db/schema.ts`        |
+| `bun run db:migrate` | Apply pending migrations to the local database              |
+| `bun run db:seed`    | Insert the deterministic baseline seed                      |
+| `bun run db:reset`   | Drop the local database, re-migrate, and re-seed            |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The local SQLite file lives at `./data/orderops.db` and is gitignored.
 
-## Learn More
+## Where to look next
 
-To learn more about Next.js, take a look at the following resources:
+- [`docs/README.md`](docs/README.md) — project documentation index
+- [`AGENTS.md`](AGENTS.md) — agent orientation
+- [`CLAUDE.md`](CLAUDE.md) — bridge for Claude Code
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`docs/validation.md` lists the validation commands that must pass
+before any change is considered complete.

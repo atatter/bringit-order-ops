@@ -19,7 +19,7 @@ These local issues break the OrderOps Admin baseline into independently grabbabl
 | [009](009-ui-order-detail-read-model.md) | Build order detail read model UI | AFK | Yes | Done | 004, 005, 006 |
 | [010](010-ui-payment-sessions-table.md) | Build read-only payment sessions table | AFK | Yes | Done | 005, 009 |
 | [011](011-ui-audit-timeline.md) | Build order audit timeline UI | AFK | Yes | Done | 004, 009 |
-| [012](012-agent-docs-validation.md) | Add agent docs, project docs, and validation evidence | AFK | No | Todo | 001-011 |
+| [012](012-agent-docs-validation.md) | Add agent docs, project docs, and validation evidence | AFK | No | Done | 001-011 |
 
 ## State Legend
 
