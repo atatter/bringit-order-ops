@@ -2,7 +2,7 @@
 
 Type: AFK  
 UI: No  
-Status: Todo
+Status: Done
 
 ## Parent
 
@@ -16,11 +16,11 @@ This issue should establish a working project skeleton only. Do not implement bu
 
 ## Acceptance criteria
 
-- [ ] A Next.js App Router + TypeScript project exists under `demo-projects/orderops-admin/`.
-- [ ] Bun is the package manager and the project has working `lint`, `typecheck`, `test`, and `build` scripts.
-- [ ] Tailwind CSS and shadcn/ui are initialized using the shadcn approach.
-- [ ] The app has a minimal route that builds successfully.
-- [ ] No baseline file mentions or implements the later demo task.
+- [x] A Next.js App Router + TypeScript project exists under `demo-projects/orderops-admin/`.
+- [x] Bun is the package manager and the project has working `lint`, `typecheck`, `test`, and `build` scripts.
+- [x] Tailwind CSS and shadcn/ui are initialized using the shadcn approach.
+- [x] The app has a minimal route that builds successfully.
+- [x] No baseline file mentions or implements the later demo task.
 
 ## Blocked by
 

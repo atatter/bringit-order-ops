@@ -8,7 +8,7 @@ These local issues break the OrderOps Admin baseline into independently grabbabl
 
 | Issue | Title | Type | UI | Status | Blocked by |
 |---|---|---|---|---|---|
-| [001](001-scaffold-orderops-admin.md) | Scaffold OrderOps Admin app | AFK | No | Todo | None |
+| [001](001-scaffold-orderops-admin.md) | Scaffold OrderOps Admin app | AFK | No | Done | None |
 | [002](002-add-sqlite-drizzle-persistence.md) | Add SQLite and Drizzle persistence | AFK | No | Todo | 001 |
 | [003](003-seed-demo-order-data.md) | Seed deterministic demo order data | AFK | No | Todo | 002 |
 | [004](004-implement-order-domain-and-audit.md) | Implement order domain, CRUD services, and audit | AFK | No | Todo | 002, 003 |
