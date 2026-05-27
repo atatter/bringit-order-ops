@@ -2,7 +2,7 @@
 
 Type: AFK  
 UI: Yes  
-Status: Todo
+Status: Done
 
 ## Parent
 
@@ -14,14 +14,14 @@ Build the baseline admin shell using real shadcn/ui components and shadcn dashbo
 
 ## Acceptance criteria
 
-- [ ] The shell starts from a shadcn dashboard/sidebar block or close shadcn equivalent.
-- [ ] The layout includes collapsible sidebar, app header, page title or breadcrumb area, and compact admin content area.
-- [ ] Sidebar includes only working navigation: `Orders`.
-- [ ] The shell may show the product name and fixed demo actor.
-- [ ] Light and dark mode are supported with `next-themes`.
-- [ ] A visible theme toggle is present.
-- [ ] Basic responsive behavior works: sidebar collapses or becomes a mobile drawer, dialogs fit mobile width, and content does not overlap.
-- [ ] Accessibility basics are present for shell controls and navigation.
+- [x] The shell starts from a shadcn dashboard/sidebar block or close shadcn equivalent.
+- [x] The layout includes collapsible sidebar, app header, page title or breadcrumb area, and compact admin content area.
+- [x] Sidebar includes only working navigation: `Orders`.
+- [x] The shell may show the product name and fixed demo actor.
+- [x] Light and dark mode are supported with `next-themes`.
+- [x] A visible theme toggle is present.
+- [x] Basic responsive behavior works: sidebar collapses or becomes a mobile drawer, dialogs fit mobile width, and content does not overlap.
+- [x] Accessibility basics are present for shell controls and navigation.
 
 ## Blocked by
 
