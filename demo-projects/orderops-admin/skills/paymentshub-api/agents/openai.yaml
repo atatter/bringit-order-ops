@@ -1,0 +1,7 @@
+interface:
+  display_name: "PaymentsHub API"
+  short_description: "Inspect and call the local PaymentsHub API"
+  default_prompt: "Use $paymentshub-api to inspect the live PaymentsHub contract and summarize the implementation implications."
+
+policy:
+  allow_implicit_invocation: true
