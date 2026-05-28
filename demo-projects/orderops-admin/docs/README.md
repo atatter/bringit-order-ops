@@ -17,7 +17,7 @@ up front. Load the docs that are relevant to the task at hand.
 ## Domains
 
 - [Orders](domains/orders.md)
-- [Payment sessions](domains/payment-sessions.md)
+- [Payments](domains/payments.md)
 - [Audit](domains/audit.md)
 
 ## Integrations

@@ -8,7 +8,7 @@ Orders are OrderOps's primary owned aggregate.
 
 - `open` — default for new orders.
 - `on_hold` — operational pause; customer or finance pre-conditions.
-- `paid` — set by payment flows after a session reaches
+- `paid` — set by payment flows after a payment reaches
   `paymentStatus = "paid"`. The baseline does not set this through the
   edit form.
 - `cancelled` — order closed without payment.
@@ -45,7 +45,7 @@ All CRUD goes through `createOrderService(db)` in
 - `deleteOrder(orderId, actor?)` — throws
   `OrderDeletionBlockedError` if the order is `paid`. Otherwise
   records an `order_deleted` event inside a transaction and then
-  cascades the order. Audit and payment-session rows for that order
+  cascades the order. Audit and payment rows for that order
   cascade with it (compliance retention is out of scope for the demo).
 
 ## Errors

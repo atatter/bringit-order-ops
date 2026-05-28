@@ -1,0 +1,28 @@
+# 010: Build read-only payments table
+
+Type: AFK  
+UI: Yes  
+Status: Done
+
+## Parent
+
+PRD: `/Users/aleks.tatter/Projects/atatter/bringit-2026-05/wiki/analyses/invoiceflow-demo-project-prd.md`
+
+## What to build
+
+Add the read-only payments table to the order detail page. The table should make provider-owned payment state visible without exposing any mutation affordances.
+
+## Acceptance criteria
+
+- [x] Order detail shows a single payments table, not separate current/history panels.
+- [x] Table includes useful fields such as provider payment reference, amount, provider status, payment status, created time, expires time, last sent time, and payment URL.
+- [x] Provider and payment statuses use badges that do not rely on color alone.
+- [x] Payment URLs are display/copy only and are not clickable navigation.
+- [x] Orders with no payments show "No payments yet."
+- [x] No UI affordance creates, edits, deletes, or otherwise mutates payments.
+- [x] Narrow screens handle the table with horizontal scrolling or an equivalent shadcn-friendly responsive pattern.
+
+## Blocked by
+
+- [005: Add read-only PaymentsHub boundary](005-add-read-only-paymentshub-boundary.md)
+- [009: Build order detail read model UI](009-ui-order-detail-read-model.md)

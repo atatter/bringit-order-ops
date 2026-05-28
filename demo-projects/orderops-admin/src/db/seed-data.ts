@@ -1,15 +1,15 @@
 import type {
   NewAuditEvent,
   NewOrder,
-  NewPaymentSession,
+  NewPayment,
 } from "./schema";
 
 /**
  * Deterministic baseline seed data.
  *
- * Coverage: open with open-unpaid session, open with failed session, open
- * with expired session, paid, cancelled, disputed, on-hold, and an order
- * with multiple historical payment sessions. Customer emails use obvious
+ * Coverage: open with open-unpaid payment, open with failed payment, open
+ * with expired payment, paid, cancelled, disputed, on-hold, and an order
+ * with multiple historical payments. Customer emails use obvious
  * demo domains; payment URLs are clearly fake.
  */
 
@@ -89,7 +89,7 @@ export const seedOrders: NewOrder[] = [
     totalAmountCents: 365000,
     currency: "GBP",
     status: "cancelled",
-    internalNote: "Customer cancelled before payment session was sent.",
+    internalNote: "Customer cancelled before payment was sent.",
     createdAt: T.at(8),
     updatedAt: T.at(9),
   },
@@ -128,7 +128,7 @@ export const seedOrders: NewOrder[] = [
     totalAmountCents: 920000,
     currency: "EUR",
     status: "open",
-    internalNote: "Multiple historical sessions; latest link still open.",
+    internalNote: "Multiple historical payments; latest link still open.",
     createdAt: T.at(14),
     updatedAt: T.at(20),
   },
@@ -147,15 +147,15 @@ export const seedOrders: NewOrder[] = [
   },
 ];
 
-export const seedPaymentSessions: NewPaymentSession[] = [
-  // 1001 — open order with one open, unpaid session
+export const seedPayments: NewPayment[] = [
+  // 1001 — open order with one open, unpaid payment
   {
     id: "ps_1001_a",
     orderId: "ord_1001",
     provider: "paymentshub",
-    providerSessionId: "phs_sess_1001a",
+    providerPaymentId: "ph_pay_1001a",
     providerPaymentLinkId: "phs_link_1001a",
-    paymentUrl: "https://pay.paymentshub.local/session/ps_1001_a",
+    paymentUrl: "https://pay.paymentshub.local/payment/ps_1001_a",
     amountCents: 124900,
     currency: "EUR",
     status: "open",
@@ -165,14 +165,14 @@ export const seedPaymentSessions: NewPaymentSession[] = [
     createdAt: T.at(1, 9),
     updatedAt: T.at(1, 10),
   },
-  // 1002 — open order with failed session
+  // 1002 — open order with failed payment
   {
     id: "ps_1002_a",
     orderId: "ord_1002",
     provider: "paymentshub",
-    providerSessionId: "phs_sess_1002a",
+    providerPaymentId: "ph_pay_1002a",
     providerPaymentLinkId: "phs_link_1002a",
-    paymentUrl: "https://pay.paymentshub.local/session/ps_1002_a",
+    paymentUrl: "https://pay.paymentshub.local/payment/ps_1002_a",
     amountCents: 480000,
     currency: "EUR",
     status: "complete",
@@ -182,14 +182,14 @@ export const seedPaymentSessions: NewPaymentSession[] = [
     createdAt: T.at(2, 12),
     updatedAt: T.at(3, 8),
   },
-  // 1003 — open order with expired session
+  // 1003 — open order with expired payment
   {
     id: "ps_1003_a",
     orderId: "ord_1003",
     provider: "paymentshub",
-    providerSessionId: "phs_sess_1003a",
+    providerPaymentId: "ph_pay_1003a",
     providerPaymentLinkId: "phs_link_1003a",
-    paymentUrl: "https://pay.paymentshub.local/session/ps_1003_a",
+    paymentUrl: "https://pay.paymentshub.local/payment/ps_1003_a",
     amountCents: 219500,
     currency: "USD",
     status: "expired",
@@ -199,14 +199,14 @@ export const seedPaymentSessions: NewPaymentSession[] = [
     createdAt: T.at(4, 9),
     updatedAt: T.at(5, 23),
   },
-  // 1004 — paid order with completed/paid session
+  // 1004 — paid order with completed/paid payment
   {
     id: "ps_1004_a",
     orderId: "ord_1004",
     provider: "paymentshub",
-    providerSessionId: "phs_sess_1004a",
+    providerPaymentId: "ph_pay_1004a",
     providerPaymentLinkId: "phs_link_1004a",
-    paymentUrl: "https://pay.paymentshub.local/session/ps_1004_a",
+    paymentUrl: "https://pay.paymentshub.local/payment/ps_1004_a",
     amountCents: 86000,
     currency: "EUR",
     status: "complete",
@@ -216,14 +216,14 @@ export const seedPaymentSessions: NewPaymentSession[] = [
     createdAt: T.at(6, 9),
     updatedAt: T.at(7, 8),
   },
-  // 1006 — disputed order, paid session that was later disputed
+  // 1006 — disputed order, paid payment that was later disputed
   {
     id: "ps_1006_a",
     orderId: "ord_1006",
     provider: "paymentshub",
-    providerSessionId: "phs_sess_1006a",
+    providerPaymentId: "ph_pay_1006a",
     providerPaymentLinkId: "phs_link_1006a",
-    paymentUrl: "https://pay.paymentshub.local/session/ps_1006_a",
+    paymentUrl: "https://pay.paymentshub.local/payment/ps_1006_a",
     amountCents: 142000,
     currency: "USD",
     status: "complete",
@@ -233,14 +233,14 @@ export const seedPaymentSessions: NewPaymentSession[] = [
     createdAt: T.at(10, 9),
     updatedAt: T.at(11, 9),
   },
-  // 1008 — open order with multiple historical sessions (earliest cancelled, then expired, then current open)
+  // 1008 — open order with multiple historical payments (earliest cancelled, then expired, then current open)
   {
     id: "ps_1008_a",
     orderId: "ord_1008",
     provider: "paymentshub",
-    providerSessionId: "phs_sess_1008a",
+    providerPaymentId: "ph_pay_1008a",
     providerPaymentLinkId: "phs_link_1008a",
-    paymentUrl: "https://pay.paymentshub.local/session/ps_1008_a",
+    paymentUrl: "https://pay.paymentshub.local/payment/ps_1008_a",
     amountCents: 920000,
     currency: "EUR",
     status: "cancelled",
@@ -254,9 +254,9 @@ export const seedPaymentSessions: NewPaymentSession[] = [
     id: "ps_1008_b",
     orderId: "ord_1008",
     provider: "paymentshub",
-    providerSessionId: "phs_sess_1008b",
+    providerPaymentId: "ph_pay_1008b",
     providerPaymentLinkId: "phs_link_1008b",
-    paymentUrl: "https://pay.paymentshub.local/session/ps_1008_b",
+    paymentUrl: "https://pay.paymentshub.local/payment/ps_1008_b",
     amountCents: 920000,
     currency: "EUR",
     status: "expired",
@@ -270,9 +270,9 @@ export const seedPaymentSessions: NewPaymentSession[] = [
     id: "ps_1008_c",
     orderId: "ord_1008",
     provider: "paymentshub",
-    providerSessionId: "phs_sess_1008c",
+    providerPaymentId: "ph_pay_1008c",
     providerPaymentLinkId: "phs_link_1008c",
-    paymentUrl: "https://pay.paymentshub.local/session/ps_1008_c",
+    paymentUrl: "https://pay.paymentshub.local/payment/ps_1008_c",
     amountCents: 920000,
     currency: "EUR",
     status: "open",
@@ -300,8 +300,8 @@ export const seedAuditEvents: NewAuditEvent[] = [
     orderId: "ord_1001",
     actor: SUPPORT_ACTOR,
     eventType: "payment_link_created",
-    summary: "PaymentsHub session ps_1001_a created.",
-    metadataJson: JSON.stringify({ sessionId: "ps_1001_a" }),
+    summary: "PaymentsHub payment ps_1001_a created.",
+    metadataJson: JSON.stringify({ paymentId: "ps_1001_a" }),
     createdAt: T.at(1, 9),
   },
   {
@@ -310,7 +310,7 @@ export const seedAuditEvents: NewAuditEvent[] = [
     actor: SUPPORT_ACTOR,
     eventType: "payment_link_sent",
     summary: "Payment link sent to billing@acme.example.com.",
-    metadataJson: JSON.stringify({ sessionId: "ps_1001_a" }),
+    metadataJson: JSON.stringify({ paymentId: "ps_1001_a" }),
     createdAt: T.at(1, 10),
   },
   // 1002 — failed
@@ -329,7 +329,7 @@ export const seedAuditEvents: NewAuditEvent[] = [
     actor: SUPPORT_ACTOR,
     eventType: "payment_link_sent",
     summary: "Payment attempt failed for ps_1002_a.",
-    metadataJson: JSON.stringify({ sessionId: "ps_1002_a", reason: "card_declined" }),
+    metadataJson: JSON.stringify({ paymentId: "ps_1002_a", reason: "card_declined" }),
     createdAt: T.at(3, 8),
   },
   // 1003 — expired
@@ -346,9 +346,9 @@ export const seedAuditEvents: NewAuditEvent[] = [
     id: "evt_1003_02",
     orderId: "ord_1003",
     actor: SUPPORT_ACTOR,
-    eventType: "payment_session_expired",
-    summary: "Payment session ps_1003_a expired.",
-    metadataJson: JSON.stringify({ sessionId: "ps_1003_a" }),
+    eventType: "payment_expired",
+    summary: "Payment ps_1003_a expired.",
+    metadataJson: JSON.stringify({ paymentId: "ps_1003_a" }),
     createdAt: T.at(5, 23),
   },
   // 1004 — paid
@@ -367,7 +367,7 @@ export const seedAuditEvents: NewAuditEvent[] = [
     actor: SUPPORT_ACTOR,
     eventType: "payment_received",
     summary: "Payment received for ps_1004_a.",
-    metadataJson: JSON.stringify({ sessionId: "ps_1004_a", amountCents: 86000, currency: "EUR" }),
+    metadataJson: JSON.stringify({ paymentId: "ps_1004_a", amountCents: 86000, currency: "EUR" }),
     createdAt: T.at(7, 8),
   },
   // 1005 — cancelled
@@ -405,7 +405,7 @@ export const seedAuditEvents: NewAuditEvent[] = [
     actor: SUPPORT_ACTOR,
     eventType: "payment_received",
     summary: "Payment received for ps_1006_a.",
-    metadataJson: JSON.stringify({ sessionId: "ps_1006_a" }),
+    metadataJson: JSON.stringify({ paymentId: "ps_1006_a" }),
     createdAt: T.at(11, 9),
   },
   {
@@ -436,7 +436,7 @@ export const seedAuditEvents: NewAuditEvent[] = [
     metadataJson: JSON.stringify({ before: { status: "open" }, after: { status: "on_hold" } }),
     createdAt: T.at(13),
   },
-  // 1008 — multiple sessions
+  // 1008 — multiple payments
   {
     id: "evt_1008_01",
     orderId: "ord_1008",
@@ -451,17 +451,17 @@ export const seedAuditEvents: NewAuditEvent[] = [
     orderId: "ord_1008",
     actor: SUPPORT_ACTOR,
     eventType: "payment_link_created",
-    summary: "PaymentsHub session ps_1008_a created.",
-    metadataJson: JSON.stringify({ sessionId: "ps_1008_a" }),
+    summary: "PaymentsHub payment ps_1008_a created.",
+    metadataJson: JSON.stringify({ paymentId: "ps_1008_a" }),
     createdAt: T.at(14, 9),
   },
   {
     id: "evt_1008_03",
     orderId: "ord_1008",
     actor: SUPPORT_ACTOR,
-    eventType: "payment_session_expired",
-    summary: "Session ps_1008_b expired.",
-    metadataJson: JSON.stringify({ sessionId: "ps_1008_b" }),
+    eventType: "payment_expired",
+    summary: "Payment ps_1008_b expired.",
+    metadataJson: JSON.stringify({ paymentId: "ps_1008_b" }),
     createdAt: T.at(19, 23),
   },
   {
@@ -470,7 +470,7 @@ export const seedAuditEvents: NewAuditEvent[] = [
     actor: SUPPORT_ACTOR,
     eventType: "payment_link_sent",
     summary: "Payment link sent for ps_1008_c.",
-    metadataJson: JSON.stringify({ sessionId: "ps_1008_c" }),
+    metadataJson: JSON.stringify({ paymentId: "ps_1008_c" }),
     createdAt: T.at(20, 10),
   },
   // 1009 — order only

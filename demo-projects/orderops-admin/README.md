@@ -2,7 +2,7 @@
 
 OrderOps Admin is a small but realistic internal admin tool for orders
 and payment-link operations. Customer-facing payment work happens in an
-external provider; OrderOps owns orders, local payment-session
+external provider; OrderOps owns orders, local payment
 projections, operational workflow, and audit trail.
 
 This project is a generated, non-client, non-sensitive demo used to
@@ -23,6 +23,18 @@ exercise agent-driven workflows on a realistic codebase.
 bun install
 bun run db:reset    # creates ./data/orderops.db and inserts seed data
 ```
+
+For the live payments demo, start the local PaymentsHub sandbox from
+`../paymentshub-mock`:
+
+```bash
+bun run dev
+```
+
+OrderOps defaults to `PAYMENTSHUB_BASE_URL=http://localhost:4010`.
+OrderOps and PaymentsHub both default to the fixed demo token
+`demo-payments-token`. Set `PAYMENTSHUB_API_TOKEN` in `.env.local` or
+the process environment only when overriding that token.
 
 ## Common commands
 

@@ -12,12 +12,12 @@ PRD: `/Users/aleks.tatter/Projects/atatter/bringit-2026-05/wiki/analyses/invoice
 
 Add SQLite persistence with Drizzle schema, generated migrations, and local database scripts for the baseline OrderOps data model.
 
-The schema should cover `orders`, `payment_sessions`, and `audit_events` only. Payment sessions are stored as OrderOps's local projection of provider-owned state.
+The schema should cover `orders`, `payments`, and `audit_events` only. Payments are stored as OrderOps's local projection of provider-owned state.
 
 ## Acceptance criteria
 
 - [x] Drizzle is configured for SQLite.
-- [x] Schema exists for `orders`, `payment_sessions`, and `audit_events`.
+- [x] Schema exists for `orders`, `payments`, and `audit_events`.
 - [x] Timestamp columns use ISO text strings.
 - [x] Money values are stored as integer cents, not floating-point values.
 - [x] Migrations can be generated and applied.

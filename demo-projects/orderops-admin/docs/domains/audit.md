@@ -13,7 +13,7 @@ order detail timeline.
 | `order_deleted`           | `createOrderService.deleteOrder`        |
 | `payment_link_created`    | Seed only (baseline)                    |
 | `payment_link_sent`       | Seed only (baseline)                    |
-| `payment_session_expired` | Seed only (baseline)                    |
+| `payment_expired` | Seed only (baseline)                    |
 | `payment_received`        | Seed only (baseline)                    |
 
 The four `payment_*` event types exist in the schema so the seed can

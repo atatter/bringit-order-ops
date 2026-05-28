@@ -10,10 +10,10 @@ OrderOps Admin is a Next.js App Router app that simulates a
 support/finance admin tool for orders and (read-only) payment-link
 operations. Payments themselves are handled by an external provider
 abstraction called **PaymentsHub**. OrderOps owns orders, the local
-payment-session projection, operational workflow, and the audit trail.
+payment projection, operational workflow, and the audit trail.
 
-The baseline does not implement any payment-session mutation behaviour.
-Payment sessions are seed-only and read-only here.
+The baseline does not implement any payment mutation behaviour.
+Payments are seed-only and read-only here.
 
 ## Working principles
 
@@ -26,11 +26,11 @@ Payment sessions are seed-only and read-only here.
 - **Money is integer cents.** Never store or compute monetary values as
   floating-point. Use `src/features/orders/money.ts` to parse decimal
   user input.
-- **Payment sessions are read-only.** Do not add UI affordances that
-  mutate `payment_sessions` rows. Do not introduce write-capable
+- **Payments are read-only.** Do not add UI affordances that
+  mutate `payments` rows. Do not introduce write-capable
   PaymentsHub methods until a task explicitly requires them.
 - **PaymentsHub is the provider-wrapper boundary.** It runs in-process
-  (no separate HTTP service). Sessions returned by PaymentsHub are
+  (no separate HTTP service). Payments returned by PaymentsHub are
   provider-shaped; the projection mapper lives next to the client.
 - **Audit every order CRUD action.** Create/update/delete go through
   the order application service, which records an event with actor
@@ -77,7 +77,7 @@ covers and what counts as "done".
 - Validation: [`docs/validation.md`](docs/validation.md)
 - Domains:
   [`docs/domains/orders.md`](docs/domains/orders.md),
-  [`docs/domains/payment-sessions.md`](docs/domains/payment-sessions.md),
+  [`docs/domains/payments.md`](docs/domains/payments.md),
   [`docs/domains/audit.md`](docs/domains/audit.md)
 - Integrations:
   [`docs/integrations/paymentshub.md`](docs/integrations/paymentshub.md)

@@ -21,6 +21,6 @@ export function newAuditEventId(): string {
   return `evt_${randomSuffix(8)}`;
 }
 
-export function newPaymentSessionId(): string {
+export function newPaymentId(): string {
   return `ps_${randomSuffix(8)}`;
 }

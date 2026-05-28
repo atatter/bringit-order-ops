@@ -69,7 +69,7 @@ export function DeleteOrderDialog({
           <AlertDialogDescription>
             {isPaid
               ? "This order is marked paid and cannot be deleted from the baseline. Paid orders require a different workflow."
-              : "This will permanently remove the order, its payment sessions, and audit events. This action cannot be undone."}
+              : "This will permanently remove the order, its payments, and audit events. This action cannot be undone."}
           </AlertDialogDescription>
         </AlertDialogHeader>
         {formError && (

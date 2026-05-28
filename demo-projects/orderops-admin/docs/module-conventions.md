@@ -32,9 +32,9 @@ conventions:
 - **Application services own audit writes.** Audit events are only
   created inside the order application service (or by the seed data).
 - **Provider state is read through PaymentsHub.** The
-  `payment_sessions` table is OrderOps's projection of provider-owned
+  `payments` table is OrderOps's projection of provider-owned
   state; treat it as immutable from OrderOps and read it via
-  `features/payment-sessions/repository.ts` or
+  `features/payments/repository.ts` or
   `integrations/paymentshub/client.ts`.
 - **Tests use an in-memory database.** `createDatabase(":memory:")` +
   `runMigrations(db)` + `seedDatabase(db)` is the test fixture. Tests
@@ -64,8 +64,8 @@ conventions:
 
 ## Status workflows
 
-Status enums (`order.status`, `payment_session.status`,
-`payment_session.paymentStatus`, `audit.eventType`) are defined in
+Status enums (`order.status`, `payment.status`,
+`payment.paymentStatus`, `audit.eventType`) are defined in
 `src/db/schema.ts` and re-used everywhere via the typed exports. No
 parallel enum lists; if a new status is needed, add it to the schema
 and ship a Drizzle migration.

@@ -17,9 +17,10 @@ These local issues break the OrderOps Admin baseline into independently grabbabl
 | [007](007-ui-orders-list.md) | Build orders list UI with server search/filter | AFK | Yes | Done | 004, 006 |
 | [008](008-ui-order-crud-dialogs.md) | Build order create/edit/delete dialogs | AFK | Yes | Done | 004, 006, 007 |
 | [009](009-ui-order-detail-read-model.md) | Build order detail read model UI | AFK | Yes | Done | 004, 005, 006 |
-| [010](010-ui-payment-sessions-table.md) | Build read-only payment sessions table | AFK | Yes | Done | 005, 009 |
+| [010](010-ui-payments-table.md) | Build read-only payments table | AFK | Yes | Done | 005, 009 |
 | [011](011-ui-audit-timeline.md) | Build order audit timeline UI | AFK | Yes | Done | 004, 009 |
 | [012](012-agent-docs-validation.md) | Add agent docs, project docs, and validation evidence | AFK | No | Done | 001-011 |
+| [013](013-prepare-payments-ai-workflow-demo.md) | Prepare Payments AI Workflow Demo | Demo Prep | Yes | Done | 001-012 |
 
 ## State Legend
 
@@ -31,5 +32,11 @@ These local issues break the OrderOps Admin baseline into independently grabbabl
 ## Notes
 
 - Baseline docs and app code must not mention the later demo task. The later task belongs only in task-specific context supplied after the baseline exists.
-- Payment sessions are seed-only and read-only in the baseline UI.
+- Payments are seed-only and read-only in the baseline UI.
 - UI issues should use real shadcn/ui components and shadcn blocks where applicable.
+
+## Follow-up Issue Sets
+
+- [Payments AI Workflow Demo](payments-ai-workflow-demo/README.md) —
+  remaining demo implementation slices derived from
+  [013](013-prepare-payments-ai-workflow-demo.md).

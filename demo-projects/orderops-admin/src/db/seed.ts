@@ -1,9 +1,9 @@
 import type { AppDatabase } from "./client";
-import { auditEvents, orders, paymentSessions } from "./schema";
+import { auditEvents, orders, payments } from "./schema";
 import {
   seedAuditEvents,
   seedOrders,
-  seedPaymentSessions,
+  seedPayments,
 } from "./seed-data";
 
 /**
@@ -16,7 +16,7 @@ import {
 export function seedDatabase(db: AppDatabase) {
   db.transaction((tx) => {
     tx.insert(orders).values(seedOrders).run();
-    tx.insert(paymentSessions).values(seedPaymentSessions).run();
+    tx.insert(payments).values(seedPayments).run();
     tx.insert(auditEvents).values(seedAuditEvents).run();
   });
 }

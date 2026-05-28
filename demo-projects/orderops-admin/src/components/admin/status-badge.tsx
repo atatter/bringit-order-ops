@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 import type { StatusBadgeMeta } from "@/features/orders/status-meta";
 
 /**
- * Status pill used across the orders list, detail, and payment-session
+ * Status pill used across the orders list, detail, and payment
  * surfaces. Carries both a color tint *and* a glyph so the meaning does
  * not rely on color alone.
  */

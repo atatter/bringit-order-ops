@@ -16,13 +16,13 @@ documented seams; cross-module imports stick to the boundaries below.
 - **`src/features/audit/`** — audit module. Owns the fixed demo actor
   constant, the `AuditWriter` used by the order service, and the
   read-side repository for the order detail timeline.
-- **`src/features/payment-sessions/`** — payment-session read model.
+- **`src/features/payments/`** — payment read model.
   Lists the local projection rows for an order detail page. The
   baseline does not provide write helpers here.
 - **`src/integrations/paymentshub/`** — PaymentsHub integration. An
   in-process client exposing read-only access to provider-shaped
-  session data, plus the projection mapper between provider shape and
-  the local `payment_sessions` row shape.
+  payment data, plus the projection mapper between provider shape and
+  the local `payments` row shape.
 - **`src/components/ui/`** — generated shadcn primitives (button,
   dialog, sidebar, table, …). Treat as vendored.
 - **`src/components/admin/`** — project-specific shell primitives:
@@ -46,8 +46,8 @@ components/ui/, components/admin/
   Drizzle or PaymentsHub directly.
 - The order application service is the only place that mutates orders
   or records audit events. It does not call PaymentsHub.
-- PaymentsHub reads from `payment_sessions`. The baseline never has a
-  payment-session write path; provider-owned state is treated as
+- PaymentsHub reads from `payments`. The baseline never has a
+  payment write path; provider-owned state is treated as
   immutable from OrderOps's side.
 - UI primitives in `components/` know nothing about the database.
 

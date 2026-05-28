@@ -32,8 +32,8 @@ export const AUDIT_EVENT_META: Record<AuditEventType, StatusBadgeMeta> = {
     className:
       "border-indigo-200 bg-indigo-50 text-indigo-800 dark:border-indigo-500/40 dark:bg-indigo-500/15 dark:text-indigo-200",
   },
-  payment_session_expired: {
-    label: "Session expired",
+  payment_expired: {
+    label: "Payment expired",
     glyph: "⌛",
     className:
       "border-zinc-200 bg-zinc-100 text-zinc-700 dark:border-zinc-500/40 dark:bg-zinc-500/15 dark:text-zinc-200",

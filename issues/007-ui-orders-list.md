@@ -16,7 +16,7 @@ Build the `/orders` list screen as the primary app entry point. The list should 
 
 - [x] `/` redirects to `/orders`.
 - [x] The order list shows order reference/title, customer name, customer email, total amount, order status, updated time, and a view/action affordance.
-- [x] The order list does not show payment-session columns.
+- [x] The order list does not show payment columns.
 - [x] Search by customer, order reference/title, or email uses URL search params.
 - [x] Status filtering uses URL search params.
 - [x] Data loading/filtering happens server-side.

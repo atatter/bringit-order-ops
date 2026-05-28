@@ -22,7 +22,7 @@ Server Actions and UI are handled in later UI issues; this issue should provide 
 - [x] Amount input can be converted to integer cents without floating-point storage.
 - [x] Edit can move freely between `open`, `on_hold`, `cancelled`, and `disputed`; normal edit does not set `paid`.
 - [x] Delete is allowed for non-paid orders and blocked for paid orders.
-- [x] Deleting a non-paid order may cascade related payment sessions and audit events.
+- [x] Deleting a non-paid order may cascade related payments and audit events.
 - [x] Create, update, and delete operations create audit events with actor `demo.support@orderops.local`.
 - [x] Domain/application tests cover create, edit, delete, paid-delete blocking, and audit creation.
 

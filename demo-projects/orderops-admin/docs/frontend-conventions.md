@@ -37,7 +37,7 @@ re-render the sidebar/header inside the page body.
 
 ## Status surfaces
 
-- All order/session/payment statuses render through `StatusBadge` so
+- All order/payment/payment statuses render through `StatusBadge` so
   the colour tint and a glyph travel together. Don't render a coloured
   pill anywhere without going through this component — colour-only
   status indicators fail accessibility basics.

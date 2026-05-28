@@ -18,8 +18,8 @@ Add the baseline documentation and final validation pass that make the project a
 - [x] `AGENTS.md` is the main project-level agent orientation file.
 - [x] `CLAUDE.md` points back to `AGENTS.md` and does not conflict.
 - [x] `docs/README.md` routes readers to scoped docs.
-- [x] Docs exist for architecture, module conventions, frontend conventions, validation, orders, payment sessions, audit, and PaymentsHub.
-- [x] PaymentsHub docs document only baseline behavior: role, session-state concepts, fake local boundary, and seeded read-only session data.
+- [x] Docs exist for architecture, module conventions, frontend conventions, validation, orders, payments, audit, and PaymentsHub.
+- [x] PaymentsHub docs document only baseline behavior: role, provider-state concepts, fake local boundary, and seeded read-only payment data.
 - [x] No `docs/decisions/`, `docs/workflows/`, feature-level READMEs, local project skills, Cursor rules, or durable demo feature brief are added.
 - [x] Baseline docs, root README, AGENTS.md, and CLAUDE.md do not mention the later demo task.
 - [x] `docs/validation.md` lists only commands that actually exist and work.
@@ -36,5 +36,5 @@ Add the baseline documentation and final validation pass that make the project a
 - [007: Build orders list UI with server search/filter](007-ui-orders-list.md)
 - [008: Build order create/edit/delete dialogs](008-ui-order-crud-dialogs.md)
 - [009: Build order detail read model UI](009-ui-order-detail-read-model.md)
-- [010: Build read-only payment sessions table](010-ui-payment-sessions-table.md)
+- [010: Build read-only payments table](010-ui-payments-table.md)
 - [011: Build order audit timeline UI](011-ui-audit-timeline.md)

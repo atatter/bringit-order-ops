@@ -10,7 +10,7 @@ PRD: `/Users/aleks.tatter/Projects/atatter/bringit-2026-05/wiki/analyses/invoice
 
 ## What to build
 
-Build the order detail page shell and read model for the baseline order data. The page should compose order summary, CRUD entry points, payment sessions, and audit timeline areas without adding payment-session mutation behavior.
+Build the order detail page shell and read model for the baseline order data. The page should compose order summary, CRUD entry points, payments, and audit timeline areas without adding payment mutation behavior.
 
 ## Acceptance criteria
 

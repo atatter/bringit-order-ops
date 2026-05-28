@@ -1,7 +1,6 @@
 export { createPaymentsHubClient, type PaymentsHubClient } from "./client";
 export {
-  type PaymentsHubSession,
-  type PaymentsHubSessionStatus,
-  type PaymentsHubPaymentStatus,
-} from "./types";
-export { projectSession, liftSession } from "./projection";
+  PaymentsHubError,
+  type PaymentsHubClientOptions,
+} from "./client";
+export { type PaymentsHubPayment, type PaymentsHubPaymentStatus } from "./types";

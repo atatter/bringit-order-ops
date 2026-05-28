@@ -6,7 +6,7 @@ import { seedDatabase } from "@/db/seed";
 import {
   auditEvents,
   orders,
-  paymentSessions,
+  payments,
 } from "@/db/schema";
 import { DEMO_SUPPORT_ACTOR } from "@/features/audit/constants";
 import { listAuditEventsForOrder } from "@/features/audit/repository";
@@ -168,7 +168,7 @@ describe("order application service — delete", () => {
     db = freshDatabase();
   });
 
-  test("deletes a non-paid order and cascades sessions and audit events", () => {
+  test("deletes a non-paid order and cascades payments and audit events", () => {
     const captured: AuditRecord[] = [];
     const service = createOrderService(db, {
       onAudit: (rec) => captured.push(rec),
@@ -176,8 +176,8 @@ describe("order application service — delete", () => {
 
     const before = db
       .select()
-      .from(paymentSessions)
-      .where(eq(paymentSessions.orderId, "ord_1001"))
+      .from(payments)
+      .where(eq(payments.orderId, "ord_1001"))
       .all();
     expect(before.length).toBeGreaterThan(0);
 
@@ -189,8 +189,8 @@ describe("order application service — delete", () => {
     expect(
       db
         .select()
-        .from(paymentSessions)
-        .where(eq(paymentSessions.orderId, "ord_1001"))
+        .from(payments)
+        .where(eq(payments.orderId, "ord_1001"))
         .all().length,
     ).toBe(0);
     expect(

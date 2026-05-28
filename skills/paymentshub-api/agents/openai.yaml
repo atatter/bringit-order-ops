@@ -1,0 +1,7 @@
+interface:
+  display_name: "PaymentsHub API"
+  short_description: "Access PaymentsHub without auth exposure"
+  default_prompt: "Use $paymentshub-api to inspect the local PaymentsHub API, run live payment workflow requests, and separate confirmed behavior from assumptions."
+
+policy:
+  allow_implicit_invocation: true

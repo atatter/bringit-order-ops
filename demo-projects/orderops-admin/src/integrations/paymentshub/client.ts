@@ -1,46 +1,117 @@
-import { eq } from "drizzle-orm";
-import type { AppDatabase } from "@/db/client";
-import { paymentSessions } from "@/db/schema";
-import { liftSession } from "./projection";
-import type { PaymentsHubSession } from "./types";
+import type { PaymentsHubPayment } from "./types";
 
-/**
- * Read-only PaymentsHub integration client.
- *
- * PaymentsHub is the internal provider-wrapper boundary. It runs
- * in-process as part of the modular monolith (no separate HTTP service)
- * and exposes only the read/model behavior the baseline needs. Write
- * capabilities will be added by task-specific work later, never by the
- * baseline.
- */
+const DEFAULT_PAYMENTSHUB_BASE_URL = "http://localhost:4010";
+const DEFAULT_PAYMENTSHUB_API_TOKEN = "demo-payments-token";
+
+type FetchLike = (
+  input: string | URL | Request,
+  init?: RequestInit,
+) => Promise<Response>;
+
 export interface PaymentsHubClient {
-  /** Return provider-shaped sessions for an order, sorted by created time. */
-  listSessionsForOrder(orderId: string): PaymentsHubSession[];
-  /** Look up a single provider-shaped session by its provider session id. */
-  getSessionByProviderId(
-    providerSessionId: string,
-  ): PaymentsHubSession | undefined;
+  listPaymentsByExternalReference(
+    externalReference: string,
+  ): Promise<PaymentsHubPayment[]>;
 }
 
-export function createPaymentsHubClient(db: AppDatabase): PaymentsHubClient {
+export interface PaymentsHubClientOptions {
+  baseUrl?: string;
+  token?: string;
+  fetch?: FetchLike;
+}
+
+export class PaymentsHubError extends Error {
+  constructor(
+    message: string,
+    readonly status?: number,
+  ) {
+    super(message);
+    this.name = "PaymentsHubError";
+  }
+}
+
+interface ListPaymentsResponse {
+  payments: PaymentsHubPayment[];
+}
+
+export function createPaymentsHubClient(
+  options: PaymentsHubClientOptions = {},
+): PaymentsHubClient {
+  const baseUrl = normalizeBaseUrl(
+    options.baseUrl ??
+      process.env.PAYMENTSHUB_BASE_URL ??
+      DEFAULT_PAYMENTSHUB_BASE_URL,
+  );
+  const token = configuredToken(
+    options.token ?? process.env.PAYMENTSHUB_API_TOKEN,
+  );
+
+  const fetchImpl = options.fetch ?? fetch;
+
+  async function request<T>(
+    path: string,
+    init: RequestInit = {},
+    expectedStatus = 200,
+  ): Promise<T> {
+    const headers = new Headers(init.headers);
+    headers.set("authorization", `Bearer ${token}`);
+    if (init.body && !headers.has("content-type")) {
+      headers.set("content-type", "application/json");
+    }
+
+    let response: Response;
+    try {
+      response = await fetchImpl(`${baseUrl}${path}`, {
+        ...init,
+        headers,
+        cache: "no-store",
+      });
+    } catch (err) {
+      throw new PaymentsHubError(
+        err instanceof Error
+          ? `PaymentsHub request failed: ${err.message}`
+          : "PaymentsHub request failed.",
+      );
+    }
+
+    if (response.status !== expectedStatus) {
+      throw new PaymentsHubError(
+        await errorMessage(response),
+        response.status,
+      );
+    }
+
+    return (await response.json()) as T;
+  }
+
   return {
-    listSessionsForOrder(orderId) {
-      const rows = db
-        .select()
-        .from(paymentSessions)
-        .where(eq(paymentSessions.orderId, orderId))
-        .all();
-      return rows
-        .map(liftSession)
-        .sort((a, b) => a.createdAt.localeCompare(b.createdAt));
-    },
-    getSessionByProviderId(providerSessionId) {
-      const row = db
-        .select()
-        .from(paymentSessions)
-        .where(eq(paymentSessions.providerSessionId, providerSessionId))
-        .get();
-      return row ? liftSession(row) : undefined;
+    async listPaymentsByExternalReference(externalReference) {
+      const result = await request<ListPaymentsResponse>(
+        `/payments?externalReference=${encodeURIComponent(externalReference)}`,
+      );
+      return result.payments.sort((a, b) =>
+        a.createdAt.localeCompare(b.createdAt),
+      );
     },
   };
+}
+
+function normalizeBaseUrl(value: string): string {
+  return value.replace(/\/+$/, "");
+}
+
+function configuredToken(value: string | undefined): string {
+  return value?.trim() || DEFAULT_PAYMENTSHUB_API_TOKEN;
+}
+
+async function errorMessage(response: Response): Promise<string> {
+  try {
+    const body = (await response.json()) as { error?: unknown };
+    if (typeof body.error === "string" && body.error.trim() !== "") {
+      return `PaymentsHub returned ${response.status}: ${body.error}`;
+    }
+  } catch {
+    // Fall through to the generic status message.
+  }
+  return `PaymentsHub returned ${response.status}.`;
 }

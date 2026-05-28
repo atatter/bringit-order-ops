@@ -1,0 +1,215 @@
+openapi: 3.1.0
+info:
+  title: PaymentsHub API
+  version: 0.1.0
+  description: Local demo sandbox for the external PaymentsHub payment API.
+servers:
+  - url: http://localhost:4010
+security:
+  - bearerAuth: []
+paths:
+  /health:
+    get:
+      summary: Health check
+      security: []
+      responses:
+        "200":
+          description: Service is running.
+  /payments:
+    get:
+      summary: List payments by external reference
+      parameters:
+        - name: externalReference
+          in: query
+          required: true
+          schema:
+            type: string
+          example: ORD-1001
+      responses:
+        "200":
+          description: Payments matching the external order reference.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  payments:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Payment"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+    post:
+      summary: Create a payment
+      parameters:
+        - name: X-Request-ID
+          in: header
+          required: false
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreatePaymentRequest"
+      responses:
+        "201":
+          description: Created payment.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Payment"
+        "400":
+          $ref: "#/components/responses/ValidationError"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+  /payments/{paymentId}:
+    get:
+      summary: Get payment by ID
+      parameters:
+        - $ref: "#/components/parameters/PaymentId"
+      responses:
+        "200":
+          description: Payment.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Payment"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /payments/{paymentId}/resend:
+    post:
+      summary: Resend a payment request
+      parameters:
+        - $ref: "#/components/parameters/PaymentId"
+      responses:
+        "200":
+          description: Payment request resent.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Payment"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+  parameters:
+    PaymentId:
+      name: paymentId
+      in: path
+      required: true
+      schema:
+        type: string
+      example: ph_pay_1001a
+  responses:
+    Unauthorized:
+      description: Missing or invalid bearer token.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    NotFound:
+      description: Payment not found.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    ValidationError:
+      description: Request validation failed.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+  schemas:
+    PaymentStatus:
+      type: string
+      enum: [sent, paid, failed, expired]
+    CreatePaymentRequest:
+      type: object
+      required:
+        - externalReference
+        - customerName
+        - customerEmail
+        - amountCents
+        - currency
+      properties:
+        externalReference:
+          type: string
+          example: ORD-1007
+        customerName:
+          type: string
+          example: Granite Health
+        customerEmail:
+          type: string
+          format: email
+          example: ap@granite.demo.orderops.local
+        amountCents:
+          type: integer
+          minimum: 1
+          example: 64500
+        currency:
+          type: string
+          minLength: 3
+          maxLength: 3
+          example: EUR
+        description:
+          type: string
+          example: Premium support upgrade
+    Payment:
+      type: object
+      required:
+        - id
+        - externalReference
+        - customerName
+        - customerEmail
+        - amountCents
+        - currency
+        - status
+        - paymentUrl
+        - resendCount
+        - createdAt
+        - updatedAt
+      properties:
+        id:
+          type: string
+          example: ph_pay_1007a
+        externalReference:
+          type: string
+          example: ORD-1007
+        customerName:
+          type: string
+        customerEmail:
+          type: string
+        amountCents:
+          type: integer
+        currency:
+          type: string
+        status:
+          $ref: "#/components/schemas/PaymentStatus"
+        paymentUrl:
+          type: string
+          format: uri
+        resendCount:
+          type: integer
+        lastSentAt:
+          type:
+            - string
+            - "null"
+        createdAt:
+          type: string
+        updatedAt:
+          type: string
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string

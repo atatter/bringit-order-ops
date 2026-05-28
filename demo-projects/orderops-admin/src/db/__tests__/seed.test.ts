@@ -5,9 +5,9 @@ import { seedDatabase } from "@/db/seed";
 import {
   seedAuditEvents,
   seedOrders,
-  seedPaymentSessions,
+  seedPayments,
 } from "@/db/seed-data";
-import { auditEvents, orders, paymentSessions } from "@/db/schema";
+import { auditEvents, orders, payments as paymentsTable } from "@/db/schema";
 import { eq } from "drizzle-orm";
 
 function freshDatabase() {
@@ -26,8 +26,8 @@ describe("seed data", () => {
     expect(allOrders.length).toBeGreaterThanOrEqual(8);
     expect(allOrders.length).toBeLessThanOrEqual(10);
 
-    const sessions = db.select().from(paymentSessions).all();
-    expect(sessions.length).toBe(seedPaymentSessions.length);
+    const seededPayments = db.select().from(paymentsTable).all();
+    expect(seededPayments.length).toBe(seedPayments.length);
 
     const events = db.select().from(auditEvents).all();
     expect(events.length).toBe(seedAuditEvents.length);
@@ -48,40 +48,40 @@ describe("seed data", () => {
     }
   });
 
-  test("covers every required payment-session shape", () => {
+  test("covers every required payment shape", () => {
     const db = freshDatabase();
     seedDatabase(db);
-    const sessionStates = new Set(
+    const lifecycleStates = new Set(
       db
-        .select({ status: paymentSessions.status })
-        .from(paymentSessions)
+        .select({ status: paymentsTable.status })
+        .from(paymentsTable)
         .all()
         .map((r) => r.status),
     );
     const paymentStates = new Set(
       db
-        .select({ paymentStatus: paymentSessions.paymentStatus })
-        .from(paymentSessions)
+        .select({ paymentStatus: paymentsTable.paymentStatus })
+        .from(paymentsTable)
         .all()
         .map((r) => r.paymentStatus),
     );
-    expect(sessionStates.has("open")).toBe(true);
-    expect(sessionStates.has("complete")).toBe(true);
-    expect(sessionStates.has("expired")).toBe(true);
-    expect(sessionStates.has("cancelled")).toBe(true);
+    expect(lifecycleStates.has("open")).toBe(true);
+    expect(lifecycleStates.has("complete")).toBe(true);
+    expect(lifecycleStates.has("expired")).toBe(true);
+    expect(lifecycleStates.has("cancelled")).toBe(true);
     expect(paymentStates.has("paid")).toBe(true);
     expect(paymentStates.has("failed")).toBe(true);
     expect(paymentStates.has("unpaid")).toBe(true);
   });
 
-  test("does not seed multiple open unpaid sessions per order", () => {
+  test("does not seed multiple open unpaid payments per order", () => {
     const db = freshDatabase();
     seedDatabase(db);
-    const sessions = db.select().from(paymentSessions).all();
+    const seededPayments = db.select().from(paymentsTable).all();
     const openByOrder = new Map<string, number>();
-    for (const s of sessions) {
-      if (s.status === "open" && s.paymentStatus === "unpaid") {
-        openByOrder.set(s.orderId, (openByOrder.get(s.orderId) ?? 0) + 1);
+    for (const payment of seededPayments) {
+      if (payment.status === "open" && payment.paymentStatus === "unpaid") {
+        openByOrder.set(payment.orderId, (openByOrder.get(payment.orderId) ?? 0) + 1);
       }
     }
     for (const [, count] of openByOrder) {
@@ -104,29 +104,29 @@ describe("seed data", () => {
     const db = freshDatabase();
     seedDatabase(db);
     const rows = db
-      .select({ url: paymentSessions.paymentUrl })
-      .from(paymentSessions)
+      .select({ url: paymentsTable.paymentUrl })
+      .from(paymentsTable)
       .all();
     for (const { url } of rows) {
       expect(url.startsWith("https://pay.paymentshub.local/")).toBe(true);
     }
   });
 
-  test("cascade delete removes related sessions and audit events", () => {
+  test("cascade delete removes related payments and audit events", () => {
     const db = freshDatabase();
     seedDatabase(db);
     db.delete(orders).where(eq(orders.id, "ord_1008")).run();
-    const remainingSessions = db
+    const remainingPayments = db
       .select()
-      .from(paymentSessions)
-      .where(eq(paymentSessions.orderId, "ord_1008"))
+      .from(paymentsTable)
+      .where(eq(paymentsTable.orderId, "ord_1008"))
       .all();
     const remainingEvents = db
       .select()
       .from(auditEvents)
       .where(eq(auditEvents.orderId, "ord_1008"))
       .all();
-    expect(remainingSessions.length).toBe(0);
+    expect(remainingPayments.length).toBe(0);
     expect(remainingEvents.length).toBe(0);
   });
 });

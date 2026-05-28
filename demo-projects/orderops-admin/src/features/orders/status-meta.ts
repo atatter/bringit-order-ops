@@ -1,4 +1,4 @@
-import type { OrderStatus, PaymentStatus, SessionStatus } from "@/db/schema";
+import type { OrderStatus, PaymentStatus, PaymentLifecycleStatus } from "@/db/schema";
 
 export interface StatusBadgeMeta {
   label: string;
@@ -41,7 +41,7 @@ export const ORDER_STATUS_META: Record<OrderStatus, StatusBadgeMeta> = {
   },
 };
 
-export const SESSION_STATUS_META: Record<SessionStatus, StatusBadgeMeta> = {
+export const PAYMENT_LIFECYCLE_STATUS_META: Record<PaymentLifecycleStatus, StatusBadgeMeta> = {
   open: {
     label: "Open",
     className:

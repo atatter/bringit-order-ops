@@ -24,11 +24,11 @@ CREATE TABLE `orders` (
 );
 --> statement-breakpoint
 CREATE UNIQUE INDEX `orders_reference_unique` ON `orders` (`reference`);--> statement-breakpoint
-CREATE TABLE `payment_sessions` (
+CREATE TABLE `payments` (
 	`id` text PRIMARY KEY NOT NULL,
 	`order_id` text NOT NULL,
 	`provider` text DEFAULT 'paymentshub' NOT NULL,
-	`provider_session_id` text NOT NULL,
+	`provider_payment_id` text NOT NULL,
 	`provider_payment_link_id` text,
 	`payment_url` text NOT NULL,
 	`amount_cents` integer NOT NULL,
@@ -42,4 +42,4 @@ CREATE TABLE `payment_sessions` (
 	FOREIGN KEY (`order_id`) REFERENCES `orders`(`id`) ON UPDATE no action ON DELETE cascade
 );
 --> statement-breakpoint
-CREATE UNIQUE INDEX `payment_sessions_provider_session_id_unique` ON `payment_sessions` (`provider_session_id`);
+CREATE UNIQUE INDEX `payments_provider_payment_id_unique` ON `payments` (`provider_payment_id`);

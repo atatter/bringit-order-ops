@@ -6,16 +6,17 @@ import { AdminShell } from "@/components/admin/shell";
 import { Button } from "@/components/ui/button";
 import { getDatabase } from "@/db/client";
 import { listAuditEventsForOrder } from "@/features/audit/repository";
-import { listPaymentSessionsForOrder } from "@/features/payment-sessions/repository";
 import { findOrderById } from "@/features/orders/repository";
 import { formatCents } from "@/features/orders/money";
 import type { EditableOrderStatus } from "@/features/orders/schemas";
 import type { Order } from "@/db/schema";
+import { createPaymentsHubClient } from "@/integrations/paymentshub";
+import type { PaymentsHubPayment } from "@/integrations/paymentshub";
 
 import { AuditTimeline } from "./_components/audit-timeline";
 import { OrderDetailActions } from "./_components/order-detail-actions";
 import { OrderSummary } from "./_components/order-summary";
-import { PaymentSessionsTable } from "./_components/payment-sessions-table";
+import { PaymentsTable } from "./_components/payments-table";
 
 export const dynamic = "force-dynamic";
 
@@ -41,7 +42,16 @@ export default async function OrderDetailPage({ params }: OrderDetailPageProps) 
   const order = findOrderById(db, orderId);
   if (!order) notFound();
 
-  const sessions = listPaymentSessionsForOrder(db, order.id);
+  let payments: PaymentsHubPayment[] = [];
+  let paymentsError: string | undefined;
+  try {
+    payments = await createPaymentsHubClient().listPaymentsByExternalReference(
+      order.reference,
+    );
+  } catch (err) {
+    paymentsError =
+      err instanceof Error ? err.message : "Failed to load payments.";
+  }
   const events = listAuditEventsForOrder(db, order.id);
 
   return (
@@ -82,7 +92,12 @@ export default async function OrderDetailPage({ params }: OrderDetailPageProps) 
         <div className="grid gap-4 lg:grid-cols-3">
           <div className="flex flex-col gap-4 lg:col-span-2">
             <OrderSummary order={order} />
-            <PaymentSessionsTable sessions={sessions} />
+            <PaymentsTable
+              orderId={order.id}
+              orderReference={order.reference}
+              payments={payments}
+              error={paymentsError}
+            />
           </div>
           <div className="lg:col-span-1">
             <AuditTimeline events={events} />

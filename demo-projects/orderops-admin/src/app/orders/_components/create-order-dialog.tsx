@@ -64,7 +64,7 @@ export function CreateOrderButton() {
           <DialogHeader>
             <DialogTitle>Create order</DialogTitle>
             <DialogDescription>
-              Add a new order to OrderOps. Payment sessions are created
+              Add a new order to OrderOps. Payments are created
               separately by payment workflows.
             </DialogDescription>
           </DialogHeader>
