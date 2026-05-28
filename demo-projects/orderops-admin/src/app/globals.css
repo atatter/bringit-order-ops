@@ -7,7 +7,13 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
+  /* Tailwind v4 `@theme inline` requires every token to resolve at build
+     time. `--font-sans: var(--font-sans)` (shipped by `shadcn init`) is a
+     self-reference cycle that collapses to empty and silently breaks the
+     `.font-sans` utility — body falls back to the browser default
+     (Times on macOS). Point it at the next/font-provided variable
+     instead. Same goes for `--font-mono`. */
+  --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);

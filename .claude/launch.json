@@ -1,0 +1,13 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "orderops-admin",
+      "runtimeExecutable": "bun",
+      "runtimeArgs": ["--bun", "next", "dev"],
+      "port": 3000,
+      "autoPort": true,
+      "cwd": "demo-projects/orderops-admin"
+    }
+  ]
+}

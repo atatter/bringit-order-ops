@@ -47,7 +47,12 @@ export function AdminShell({
   return (
     <SidebarProvider>
       <AppSidebar />
-      <SidebarInset>
+      {/* `min-w-0` is required because flex items default to
+          `min-width: auto`, which lets intrinsic content widths (the
+          orders table in particular) push the inset past the viewport.
+          Without it, the page scrolls horizontally and the fixed
+          sidebar overlays the inset content, hiding buttons and rows. */}
+      <SidebarInset className="min-w-0">
         <header className="bg-background sticky top-0 z-10 flex h-14 shrink-0 items-center gap-2 border-b px-3 sm:px-4">
           <SidebarTrigger className="-ml-1" />
           {breadcrumbs && breadcrumbs.length > 0 && (
@@ -90,7 +95,9 @@ export function AdminShell({
             <ThemeToggle />
           </div>
         </header>
-        <main className="flex flex-1 flex-col gap-4 p-4 sm:p-6">{children}</main>
+        <div className="flex min-w-0 flex-1 flex-col gap-4 p-4 sm:p-6">
+          {children}
+        </div>
       </SidebarInset>
     </SidebarProvider>
   );
