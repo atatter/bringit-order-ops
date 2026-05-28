@@ -8,6 +8,9 @@ projections, operational workflow, and audit trail.
 This project is a generated, non-client, non-sensitive demo used to
 exercise agent-driven workflows on a realistic codebase.
 
+This branch includes a small demo change for validating the pull request
+workflow.
+
 ## Stack
 
 - Next.js 16 App Router + TypeScript
